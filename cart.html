@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Pro Max | Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="toast" class="toast hidden"></div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Restaurant <span>Pro Max</span></a>
+                <div class="nav-right-side">
+                    <ul class="nav-links" id="nav-menu">
+                        <li><a href="index.html" data-lng="nav_home">Home</a></li>
+                        <li><a href="menu.html" data-lng="nav_menu">Menu</a></li>
+                        <li><a href="reservation.html" data-lng="nav_res">Reservation</a></li>
+                        <li><a href="cart.html" class="active" class="cart-link"><i class="fas fa-shopping-basket"></i> <span data-lng="nav_cart">Savat</span> <span id="cart-count">0</span></a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="btn-icon"><i class="fas fa-moon"></i></button>
+                        <select id="lang-select" class="lang-dropdown">
+                            <option value="uz">UZ</option>
+                            <option value="en">EN</option>
+                            <option value="ru">RU</option>
+                        </select>
+                        <button id="menu-toggle-btn" class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="cart-section">
+        <h2 data-lng="cart_page_title">Sizning Savatchangiz</h2>
+        <div class="cart-container">
+            <div class="cart-items" id="cart-items-wrapper"></div>
+            <div class="cart-summary">
+                <h3 data-lng="summary_title">Buyurtma Hisobi</h3>
+                <hr>
+                <div class="summary-row"><span data-lng="sum_qty">Jami miqdor:</span> <span id="summary-qty">0 ta</span></div>
+                <div class="summary-row"><span data-lng="sum_delivery">Yetkazib berish:</span> <span>15,000 UZS</span></div>
+                <div class="summary-row total"><span data-lng="sum_total">Umumiy jami:</span> <span id="summary-total">0 UZS</span></div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="checkoutOrder()" data-lng="btn_checkout">Rasmiylashtirish</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

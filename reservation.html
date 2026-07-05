@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Pro Max | Reservation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="toast" class="toast hidden"></div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Restaurant <span>Pro Max</span></a>
+                <div class="nav-right-side">
+                    <ul class="nav-links" id="nav-menu">
+                        <li><a href="index.html" data-lng="nav_home">Home</a></li>
+                        <li><a href="menu.html" data-lng="nav_menu">Menu</a></li>
+                        <li><a href="reservation.html" class="active" data-lng="nav_res">Reservation</a></li>
+                        <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-basket"></i> <span data-lng="nav_cart">Savat</span> <span id="cart-count">0</span></a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="btn-icon"><i class="fas fa-moon"></i></button>
+                        <select id="lang-select" class="lang-dropdown">
+                            <option value="uz">UZ</option>
+                            <option value="en">EN</option>
+                            <option value="ru">RU</option>
+                        </select>
+                        <button id="menu-toggle-btn" class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="reservation-section">
+        <div class="section-title">
+            <h2 data-lng="res_title">🪑 Interaktiv Stol Band Qilish</h2>
+        </div>
+
+        <div class="reservation-container">
+            <div class="restaurant-map">
+                <h3 data-lng="map_title">Zal Sxemasi</h3>
+                <div class="legend">
+                    <span><span class="dot available"></span> <span data-lng="status_free">Bo'sh</span></span>
+                    <span><span class="dot selected"></span> <span data-lng="status_select">Tanlangan</span></span>
+                    <span><span class="dot occupied"></span> <span data-lng="status_busy">Band</span></span>
+                </div>
+                <div class="tables-grid" id="tables-container"></div>
+            </div>
+
+            <div class="reservation-form">
+                <h3 data-lng="details_title">Tafsilotlar</h3>
+                <form id="res-form" onsubmit="confirmReservation(event)">
+                    <div class="filter-group">
+                        <label data-lng="label_selected_table">Tanlangan Stol</label>
+                        <input type="text" id="selected-table-input" readonly placeholder="..." required>
+                    </div>
+                    <div class="filter-group">
+                        <label data-lng="label_datetime">Sana Va Vaqt</label>
+                        <input type="datetime-local" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;" data-lng="btn_confirm">Tasdiqlash</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

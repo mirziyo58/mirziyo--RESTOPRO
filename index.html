@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Restaurant Pro Max</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="switchPage('home')"><i class="fas fa-utensils"></i> RESTO<span>PRO</span></a>
+            
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#" onclick="switchPage('home')" data-lng="nav_home" class="nav-link-item active">Bosh sahifa</a></li>
+                <li><a href="#" onclick="switchPage('menu')" data-lng="nav_menu" class="nav-link-item">Menyu</a></li>
+                <li><a href="#" onclick="switchPage('res')" data-lng="nav_res" class="nav-link-item">Stol band qilish</a></li>
+                <li><a href="#" onclick="switchPage('cart')" data-lng="nav_cart" class="nav-link-item"><i class="fas fa-shopping-basket"></i> Savatcha <span id="cart-count">0</span></a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="custom-dropdown" id="lang-dropdown">
+                    <button class="dropdown-btn" id="lang-btn">
+                        <i class="fas fa-globe"></i> <span id="current-lang-text">UZ</span> <i class="fas fa-chevron-down arrow"></i>
+                    </button>
+                    <ul class="dropdown-menu" id="lang-menu">
+                        <li onclick="changeLanguage('uz')">🇺🇿 O'zbekcha</li>
+                        <li onclick="changeLanguage('en')">🇺🇸 English</li>
+                        <li onclick="changeLanguage('ru')">🇷🇺 Русский</li>
+                    </ul>
+                </div>
+
+                <button id="theme-toggle" class="btn-icon"><i class="fas fa-moon"></i></button>
+                <button id="menu-toggle-btn" class="btn-icon hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="page-home" class="page-section active-page">
+        <header class="hero" id="hero-slider">
+            <div class="hero-overlay-dark"></div>
+            <div class="hero-content reveal-item">
+                <span class="badge premium-glow-badge" data-lng="hero_badge">🎉 Kun Chegirmasi -50%</span>
+                <h1 data-lng="hero_title" class="reveal-text">Premium Taomlar Va Haqiqiy Restoran</h1>
+                <p data-lng="hero_desc" class="reveal-desc">Dunyo tan olgan master oshpazlardan saralangan retseptlar bo'yicha tayyorlanadigan lazzatli taomlar.</p>
+                <div class="hero-buttons reveal-btns">
+                    <button onclick="switchPage('menu')" class="btn btn-primary" data-lng="btn_menu">Menyuni Ko'rish</button>
+                    <button onclick="switchPage('res')" class="btn btn-secondary" data-lng="btn_res">Stol Band Qilish</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="stats-container animate-fade-up">
+            <div class="stat-card" data-target="15000">
+                <div class="icon-box"><i class="fas fa-users-cog"></i></div>
+                <span class="counter">0</span>
+                <p data-lng="stat_clients">Mamnun Mijozlar</p>
+            </div>
+            <div class="stat-card" data-target="25">
+                <div class="icon-box"><i class="fas fa-user-tie"></i></div>
+                <span class="counter">0</span>
+                <p data-lng="stat_chefs">Oshpazlar</p>
+            </div>
+            <div class="stat-card" data-target="50">
+                <div class="icon-box"><i class="fas fa-hamburger"></i></div>
+                <span class="counter">0</span>
+                <p data-lng="stat_dishes">Maxsus Taomlar</p>
+            </div>
+        </section>
+
+        <section class="ai-recommendation animate-fade-up">
+            <h2 data-lng="ai_title">🤖 AI Aqlli Tavsiyalar</h2>
+            <p data-lng="ai_desc">Kayfiyatingizga qarab eng mos keluvchi taomni aniqlang!</p>
+            <div class="mood-buttons">
+                <button onclick="getAiRecommendation('charchagan')" data-lng="mood_tired">🥱 Charchagan</button>
+                <button onclick="getAiRecommendation('baxtli')" data-lng="mood_happy">🤩 Baxtli</button>
+                <button onclick="getAiRecommendation('dietada')" data-lng="mood_diet">🥗 Dietada</button>
+            </div>
+            <div id="ai-result" class="ai-box hidden"></div>
+        </section>
+
+        <section class="featured-section animate-fade-up">
+            <h2 data-lng="special_title">Bugungi Maxsus Taomlar</h2>
+            <div class="products-grid" id="featured-meals"></div>
+        </section>
+    </div>
+
+    <div id="page-menu" class="page-section">
+        <section class="menu-page">
+            <h2 data-lng="menu_page_title">Bizning Ajoyib Menyu</h2>
+            
+            <div class="filter-panel">
+                <div class="filter-group">
+                    <label data-lng="filter_cat">Kategoriya</label>
+                    <select id="filter-category" onchange="filterMenu()">
+                        <option value="all" data-lng="cat_all">Barchasi</option>
+                        <option value="pizza" data-lng="cat_pizza">Pitsalar</option>
+                        <option value="meat" data-lng="cat_meat">Go'shtli taomlar</option>
+                        <option value="salads" data-lng="cat_salads">Salatlar</option>
+                        <option value="soups" data-lng="cat_soups">Sho'rvalar</option>
+                        <option value="desserts" data-lng="cat_desserts">Desertlar</option>
+                        <option value="drinks" data-lng="cat_drinks">Ichimliklar</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label data-lng="filter_price">Maksimal Narx</label>
+                    <div class="range-slider-container">
+                        <input type="range" id="filter-price" min="5000" max="200000" step="5000" value="200000" oninput="updatePriceLabel(this.value)">
+                        <span id="price-val">200,000 UZS</span>
+                    </div>
+                </div>
+
+                <div class="filter-group checkbox-group">
+                    <input type="checkbox" id="filter-halal" onchange="filterMenu()">
+                    <label for="filter-halal" data-lng="filter_halal_label">Faqat Halol</label>
+                </div>
+
+                <div class="filter-group">
+                    <select id="sort-select" onchange="filterMenu()">
+                        <option value="default" data-lng="sort_default">Saralash</option>
+                        <option value="cheap" data-lng="sort_cheap">Arzonlaridan</option>
+                        <option value="expensive" data-lng="sort_expensive">Qimmatlaridan</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="menu-grid"></div>
+        </section>
+    </div>
+
+    <div id="page-res" class="page-section">
+        <section class="reservation-section">
+            <h2 data-lng="res_title">🪑 Interaktiv Stol Band Qilish</h2>
+            <div class="res-layout">
+                <div class="map-side">
+                    <h3 data-lng="map_title">Zal Sxemasi</h3>
+                    <div class="legend">
+                        <span><span class="dot free"></span> <span data-lng="status_free">Bo'sh</span></span>
+                        <span><span class="dot selected"></span> <span data-lng="status_select">Tanlangan</span></span>
+                        <span><span class="dot busy"></span> <span data-lng="status_busy">Band</span></span>
+                    </div>
+                    <div id="tables-container" class="tables-grid"></div>
+                </div>
+                
+                <div class="form-side">
+                    <h3 data-lng="details_title">Tafsilotlar</h3>
+                    <form id="res-form">
+                        <div class="input-block">
+                            <label data-lng="label_selected_table">Tanlangan Stol</label>
+                            <input type="text" id="selected-table-input" readonly placeholder="Hali stol tanlanmadi">
+                        </div>
+                        <div class="input-block">
+                            <label data-lng="label_datetime">Sana Va Vaqt</label>
+                            <input type="datetime-local" id="res-datetime" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block animate-pulse" data-lng="btn_confirm">Tasdiqlash</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-cart" class="page-section">
+        <section class="cart-section">
+            <h2 data-lng="cart_page_title">Sizning Savatchangiz</h2>
+            <div class="cart-layout">
+                <div id="cart-items-wrapper" class="cart-items-list"></div>
+                
+                <div class="cart-summary">
+                    <h3 data-lng="summary_title">Buyurtma Hisobi</h3>
+                    <div class="summary-row"><span data-lng="sum_qty">Jami miqdor:</span><span id="summary-qty">0 ta</span></div>
+                    <div class="summary-row"><span data-lng="sum_delivery">Yetkazib berish:</span><span>15,000 UZS</span></div>
+                    <hr>
+                    <div class="summary-row total"><span data-lng="sum_total">Umumiy jami:</span><span id="summary-total">0 UZS</span></div>
+                    <button onclick="checkoutOrder()" class="btn btn-primary btn-block button-glow" data-lng="btn_checkout">Rasmiylashtirish</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>RESTO<span>PRO</span></h3>
+                <p data-lng="footer_brand_text">Eng oliy darajadagi xizmat ko'rsatish va unutilmas ta'm olami.</p>
+            </div>
+            <div class="footer-links">
+                <h4 data-lng="footer_links_title">Sahifalar</h4>
+                <a href="#" onclick="switchPage('home')">Home</a>
+                <a href="#" onclick="switchPage('menu')">Menu</a>
+                <a href="#" onclick="switchPage('res')">Reservation</a>
+                <a href="#" onclick="switchPage('cart')">Cart</a>
+            </div>
+            <div class="footer-contact">
+                <h4 data-lng="footer_contact_title">Aloqa</h4>
+                <p><i class="fas fa-phone"></i> +998 71 123 45 67</p>
+                <p><i class="fas fa-map-marker-alt"></i> Toshkent sh., Amir Temur ko'chasi</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-lng="footer_copy">© 2026 Restaurant Pro Max. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+

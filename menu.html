@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Pro Max | Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Restaurant <span>Pro Max</span></a>
+                <div class="nav-right-side">
+                    <ul class="nav-links" id="nav-menu">
+                        <li><a href="index.html" data-lng="nav_home">Home</a></li>
+                        <li><a href="menu.html" class="active" data-lng="nav_menu">Menu</a></li>
+                        <li><a href="reservation.html" data-lng="nav_res">Reservation</a></li>
+                        <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-basket"></i> <span data-lng="nav_cart">Savat</span> <span id="cart-count">0</span></a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <button id="theme-toggle" class="btn-icon"><i class="fas fa-moon"></i></button>
+                        <select id="lang-select" class="lang-dropdown">
+                            <option value="uz">UZ</option>
+                            <option value="en">EN</option>
+                            <option value="ru">RU</option>
+                        </select>
+                        <button id="menu-toggle-btn" class="hamburger-btn"><i class="fas fa-bars"></i></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ⚡ TOP UNIFIED FILTER BAR (Tepada bir chiziqda tekislangan saralash paneli) -->
+    <div class="menu-top-bar-container">
+        <div class="top-filter-bar">
+            <div class="filter-item">
+                <label data-lng="filter_cat"><i class="fas fa-list"></i> Kategoriya</label>
+                <select id="filter-category" onchange="filterMenu()">
+                    <option value="all" data-lng="cat_all">Barchasi</option>
+                    <option value="pizza" data-lng="cat_pizza">Pitsalar</option>
+                    <option value="meat" data-lng="cat_meat">Go'shtli taomlar</option>
+                    <option value="salads" data-lng="cat_salads">Salatlar</option>
+                    <option value="soups" data-lng="cat_soups">Sho'rvalar</option>
+                    <option value="desserts" data-lng="cat_desserts">Desertlar</option>
+                    <option value="drinks" data-lng="cat_drinks">Ichimliklar</option>
+                </select>
+            </div>
+
+            <div class="filter-item price-slider-item">
+                <div class="price-label-wrapper">
+                    <label data-lng="filter_price">Maksimal Narx</label>
+                    <span id="price-val">250,000 UZS</span>
+                </div>
+                <input type="range" id="filter-price" min="5000" max="250000" step="5000" value="250000" oninput="updatePriceLabel(this.value)">
+            </div>
+
+            <div class="filter-item checkbox-item">
+                <label><input type="checkbox" id="filter-halal" onchange="filterMenu()"> <span data-lng="filter_halal_label">Faqat Halol</span></label>
+            </div>
+
+            <div class="filter-item">
+                <label data-lng="sort_default"><i class="fas fa-sort"></i> Saralash</label>
+                <select id="sort-select" onchange="filterMenu()">
+                    <option value="default" data-lng="sort_default">Standart</option>
+                    <option value="cheap" data-lng="sort_cheap">Arzonlaridan</option>
+                    <option value="expensive" data-lng="sort_expensive">Qimmatlaridan</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-page-container flex-column-layout">
+        <main class="menu-content">
+            <div class="product-grid" id="menu-grid"></div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p data-lng="footer_copy">&copy; 2026 Restaurant Pro Max. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
